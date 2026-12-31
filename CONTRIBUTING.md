@@ -1,6 +1,6 @@
-# Contributing to contrib-space-invaders
+# Contributing to contrib-arcade-galaga
 
-This repo is a **read-only distribution channel** for `space-invaders`. It is
+This repo is a **read-only distribution channel** for `galaga`. It is
 generated from `templates/shell/` in [`contrib-core`](https://github.com/h1s97x/contrib-core); direct
 edits here are overwritten by the next release.
 

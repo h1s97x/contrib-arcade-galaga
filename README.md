@@ -1,4 +1,4 @@
-# contrib-space-invaders
+# contrib-arcade-galaga
 
 > **Read-only distribution channel.** This repository is generated from
 > [`contrib-core`](https://github.com/h1s97x/contrib-core) by the release pipeline. Please open issues
@@ -11,15 +11,15 @@ A fighter ship clears the contribution grid with lasers.
 ## Preview
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./space-invaders-dark.svg" />
-  <img alt="Space Invaders preview" src="./space-invaders.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./galaga-dark.svg" />
+  <img alt="Galaga preview" src="./galaga.svg" />
 </picture>
 
-`space-invaders.svg` and `space-invaders-dark.svg` are committed previews rendered offline
+`galaga.svg` and `galaga-dark.svg` are committed previews rendered offline
 from a fixed 53×7 sample grid by `contrib-core`; no API token is needed to view
 them. Regenerate with `bun run demo:shells` in the core repo.
 
-CNB: `h1s97x/plugins/contrib-space-invaders`. GitHub mirror: `h1s97x/contrib-space-invaders`.
+CNB: `h1s97x/plugins/contrib-arcade-galaga`. GitHub mirror: `h1s97x/contrib-arcade-galaga`.
 `action.yml` points at the core repository `h1s97x/contrib-core`, which must exist
 before this shell can run. This repository has a generated CNB check pipeline
 (`.cnb.yml`) that only validates the shell files; it never regenerates, commits
@@ -28,19 +28,19 @@ previews are refreshed only when core publishes a new release, so CNB and
 GitHub stay on the same commit.
 
 This repository is a **thin shell**. It contains no game code: it fixes
-`renderer: space-invaders` and forwards every other input to the shared
+`renderer: galaga` and forwards every other input to the shared
 [core](https://github.com/h1s97x/contrib-core). The core owns the contribution data sources, the 53×7
 grid, palettes, all renderers, the CLI, the GitHub Action and the CNB plugin.
 
 ## Usage
 
 ```yaml
-- uses: h1s97x/contrib-space-invaders@main
+- uses: h1s97x/contrib-arcade-galaga@main
   with:
     github_user_name: ${{ github.repository_owner }}
     outputs: |
-      space-invaders.svg
-      space-invaders-dark.svg?palette=github-dark
+      galaga.svg
+      galaga-dark.svg?palette=github-dark
 ```
 
 Everything else from the core Action works here too: `platform`, `user_name`,
