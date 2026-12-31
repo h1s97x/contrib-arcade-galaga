@@ -1,4 +1,4 @@
-name: "contrib-arcade-galaga"
+name: "contrib-space-invaders"
 description: "A fighter ship clears the contribution grid with lasers. Thin shell over h1s97x/contrib-core (ready)."
 author: "h1s97x"
 
@@ -45,8 +45,8 @@ inputs:
     description: "one SVG per line, with optional ?palette= / ?renderer= query options"
     required: false
     default: |
-      galaga.svg
-      galaga-dark.svg?palette=github-dark
+      space-invaders.svg
+      space-invaders-dark.svg?palette=github-dark
 
 runs:
   using: composite
@@ -63,5 +63,5 @@ runs:
         days: ${{ inputs.days }}
         base_url: ${{ inputs.base_url }}
         svg_out_path: ${{ inputs.svg_out_path }}
-        renderer: galaga
+        renderer: space-invaders
         outputs: ${{ inputs.outputs }}

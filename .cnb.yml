@@ -14,7 +14,7 @@
           test -s "$f"
         done
         grep -Eq 'uses: h1s97x/contrib-core@v[0-9]+\.[0-9]+\.[0-9]+' action.yml
-        grep -q 'renderer: galaga' action.yml
+        grep -q 'renderer: space-invaders' action.yml
         if [ -d .github/workflows ] && [ -n "$(ls -A .github/workflows)" ]; then
           echo "unexpected GitHub workflow in generated shell" >&2
           exit 1
@@ -23,7 +23,7 @@
       timeout: 30m
       script: |
         set -eu
-        for f in galaga.svg galaga-dark.svg; do
+        for f in space-invaders.svg space-invaders-dark.svg; do
           test -s "$f"
           head -c 4 "$f" | grep -q '<svg'
           cells=$(tr '<' '\n' < "$f" | grep -c '^rect' || true)
@@ -31,8 +31,8 @@
           bytes=$(wc -c < "$f" | tr -d ' ')
           test "$bytes" -ge 10000
         done
-        grep -q './galaga.svg' README.md
-        grep -q './galaga-dark.svg' README.md
+        grep -q './space-invaders.svg' README.md
+        grep -q './space-invaders-dark.svg' README.md
 
 main:
   push:
@@ -45,7 +45,7 @@ main:
         - name: sync to github
           image: tencentcom/git-sync
           settings:
-            target_url: https://github.com/h1s97x/contrib-arcade-galaga.git
+            target_url: https://github.com/h1s97x/contrib-space-invaders.git
             auth_type: https
             username: ${GITHUB_USERNAME}
             password: ${GITHUB_TOKEN}
